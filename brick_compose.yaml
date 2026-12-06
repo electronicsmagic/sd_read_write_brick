@@ -1,3 +1,18 @@
-id: sd_read_write_brick
-name: sd_read_write_brick
-description: ""
+
+services:
+  sd_card_service:
+    image: python:3.13-slim
+    user: "1000:1000"
+
+    volumes:
+      - /mnt/sdcard:/sdcard
+      - /home/arduino/ArduinoApps/sd_read_write_example-2/bricks/sd_read_write_brick_2/sd_card_service.py:/sd_card_service.py:ro
+
+    command:
+      - python
+      - -u
+      - /sd_card_service.py
+
+    expose:
+      - "8000"
+
