@@ -1,0 +1,6 @@
+name: SD_Read_Write_Example
+description: ""
+ports: []
+bricks:
+- sd_read_write_brick: {}
+icon: 😀
